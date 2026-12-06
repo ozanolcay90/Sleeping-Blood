@@ -1,0 +1,6 @@
+{
+  "name": "Uyuyan Kan — Continuity Studio",
+  "description": "Character profile bible, cohesive visual style guides, and reference-locked image and video production studio for Uyuyan Kan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

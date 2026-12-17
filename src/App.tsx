@@ -371,7 +371,7 @@ export default function App() {
       <footer className="no-print mt-16 border-t border-[#242731] bg-[#09090B]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[#71717A] sm:px-8">
           <p>Uyuyan Kan · Resimli E-Kitap &amp; Visual Continuity Studio</p>
-          <p>Source Manuscript: Uyuyan Kan - Yeni (Genişletilmiş · 20 Bölüm)</p>
+          <p>Source Manuscript: Uyuyan Kan (Güncel · 23 Bölüm)</p>
         </div>
       </footer>
 

@@ -33,8 +33,8 @@ interface EbookReaderProps {
   onOpenStudio: () => void;
 }
 
-const BOOKMARK_STORAGE_KEY = 'uyuyan_kan_ebook_yeni_page_v4';
-const MANUSCRIPT_URL = '/assets/aistudio/UYUYAN_KAN-YEN__b5f56062';
+const BOOKMARK_STORAGE_KEY = 'uyuyan_kan_ebook_yeni_page_v5';
+const MANUSCRIPT_URL = '/assets/aistudio/Paste_December_16__2026_-_2_35PM_466f9482';
 
 type FlipDirection = 'forward' | 'backward' | null;
 

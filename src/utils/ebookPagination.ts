@@ -220,7 +220,7 @@ const CHARACTER_SIGHTING_RULES: Record<string, CharacterSightingRule> = {
   },
   tugce: {
     minChapter: 1,
-    pattern: /Tuğçe['’]yi\s+(?:kapının\s+)?pervaz(?:a|ına)|Tuğçe(?=$|[^\p{L}]|['’])/iu,
+    pattern: /Tuğçe\s+kapının\s+pervazına|Tuğçe['’]yi\s+(?:kapının\s+)?pervaz(?:a|ına)|Tuğçe(?=$|[^\p{L}]|['’])/iu,
   },
   // In Ch. 1 Inanna is only a telepathic voice; Ozan physically sees her rise from her throne in Ch. 3.
   inanna: {
@@ -235,46 +235,46 @@ const CHARACTER_SIGHTING_RULES: Record<string, CharacterSightingRule> = {
   // Anzu splits the lava waterfall and emerges before Adamu, Inanna & Dumuzi in Ch. 5.
   'anzu-igigi': {
     minChapter: 5,
-    pattern: /Karanlıktan çıkan varlık|Anzu['’]ydu|(?:^|[^\p{L}])Anzu(?=$|[^\p{L}]|['’])/iu,
+    pattern: /Kızıl perdenin ardından çıkan varlık|Karanlıktan çıkan varlık|Anzu['’]ydu|(?:^|[^\p{L}])Anzu(?=$|[^\p{L}]|['’])/iu,
   },
   // General Alper climbs out of the command tank hatch before Adamu in Ch. 6.
   'general-alper': {
     minChapter: 6,
-    pattern: /Tankın kapağı açıldı|General\s+Alper\s+dışarı\s+çıktı|(?:^|[^\p{L}])Alper(?=$|[^\p{L}]|['’])/iu,
+    pattern: /Tankın kapağı\s+(?:gıcırdayarak\s+)?açıldı|General\s+Alper\s+dışarı\s+çıktı|(?:^|[^\p{L}])Alper(?=$|[^\p{L}]|['’])/iu,
   },
-  // Ningishzida emerges in emerald light from behind the shattered basalt rock before Inanna & Dumuzi in Ch. 10.
+  // Ningishzida emerges in emerald light from behind the shattered basalt rock before Inanna & Dumuzi in Ch. 11.
   ningishzida: {
-    minChapter: 10,
-    pattern: /zümrüt yeşili.*yılan|(?:^|[^\p{L}])(Ningishzida|Ningişzida)(?=$|[^\p{L}]|['’])/iu,
-  },
-  // In Ch. 3 Marduk is only mentioned as the armor's former owner; the others physically see him descend in Ch. 11.
-  marduk: {
     minChapter: 11,
-    pattern: /altın\s+İmhullu\s+zırhı|Asi\s+Tanrı\s+Marduk\s+indi|(?:^|[^\p{L}])Marduk(?=$|[^\p{L}]|['’])/iu,
+    pattern: /zümrüt yeşili.*(?:yılan|ışık)|(?:^|[^\p{L}])(Ningishzida|Ningişzida)(?=$|[^\p{L}]|['’])/iu,
   },
-  // In Ch. 1 Tan is only heard playing in another room; grown-up warrior Tan is physically seen in Ch. 13.
+  // In Ch. 3 Marduk is only mentioned as the armor's former owner; the others physically see him descend in Ch. 12.
+  marduk: {
+    minChapter: 12,
+    pattern: /fırtına desenleri işlenmiş altın bir zırh|altın\s+İmhullu\s+zırhı|Asi\s+Tanrı\s+Marduk\s+indi|(?:^|[^\p{L}])Marduk(?=$|[^\p{L}]|['’])/iu,
+  },
+  // In Book I–II Tan is a toddler; grown-up 21-year-old warrior Tan is physically seen in Ch. 15.
   tan: {
-    minChapter: 13,
-    pattern: /yirmi bir yaşındaki\s+Tan|(?:^|[^\p{L}])Tan(?=$|[^\p{L}]|['’])/u,
+    minChapter: 15,
+    pattern: /yirmi bir yaşındaki\s+Tan/iu,
   },
-  // In Ch. 1 Beste is a sleeping 2.5-month infant; grown-up warrior Beste is physically seen in Ch. 13.
+  // In Book I–II Beste is a baby; grown-up 18-year-old warrior Beste is physically seen in Ch. 15.
   beste: {
-    minChapter: 13,
-    pattern: /on sekiz yaşındaki\s+Beste|(?:^|[^\p{L}])Beste(?=$|[^\p{L}]|['’])/iu,
+    minChapter: 15,
+    pattern: /on sekiz yaşındaki\s+Beste/iu,
   },
-  // Sirius steps out of the Gobeklitepe lion relief before Tugce, Tan, Beste & the gods in Ch. 16.
+  // Sirius steps out of the Gobeklitepe lion relief in colossal lion form before Tugce, Tan, Beste & the gods in Ch. 18.
   sirius: {
-    minChapter: 16,
-    pattern: /aslan kabartması dalgalandı|dev bir aslan duruyordu|(?:^|[^\p{L}])Sirius(?=$|[^\p{L}]|['’])/iu,
+    minChapter: 18,
+    pattern: /aslan kabartması dalgalandı|heybetli bir aslan duruyordu|dev bir aslan duruyordu/iu,
   },
-  // Earlier Enlil is only mentioned or heard from orbit; Dumuzi rips open the cockpit and reveals Enlil & Ninurta in Ch. 19.
+  // Earlier Enlil is only mentioned or heard from orbit; Dumuzi rips open the cockpit and reveals Enlil & Ninurta in Ch. 22.
   'enlil-ninurta': {
-    minChapter: 19,
+    minChapter: 22,
     pattern: /Dumanların arasında\s+Enlil|dizlerinin üzerine çökmüş hâlde belirdi/iu,
   },
-  // In Ch. 19 Ninurta only shouts their names into space; everyone at Gobeklitepe physically sees Anu & Antu descend in Ch. 20.
+  // Only shown if Anu & Antu physically descend (in the 23-chapter revision, the sky stays silent and empty).
   'an-anu': {
-    minChapter: 20,
+    minChapter: 22,
     pattern: /iki yüce silüet indi|Anu\s+ve\s+Antu/u,
   },
 };
@@ -301,7 +301,7 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
     id: 'scene-mariana-dive',
     title: 'Mariana Çukuru’na Dalış',
     minChapter: 4,
-    pattern: /Mariana Çukuru['’]nun\s+(?:zifiri\s+)?karanlık\s+ağzına/iu,
+    pattern: /Mariana Çukuru['’]nun\s+(?:zifiri\s+)?(?:karanlık\s+)?ağzına/iu,
     imageUrl: '/src/assets/images/scene_mariana_dive_1796509271464.jpg',
     placement: 'before',
   },
@@ -324,7 +324,7 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-kur-hounds',
     title: 'Kur Köpekleri',
-    minChapter: 10,
+    minChapter: 11,
     pattern: /on binlerce\s+Kur\s+Köpeği|asidik salyalar damlayan/iu,
     imageUrl: '/src/assets/images/scene_kur_hounds_1796509272989.jpg',
     placement: 'before',
@@ -332,23 +332,23 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-gods-derinkuyu',
     title: 'Tanrıların Derinkuyu’ya Girişi',
-    minChapter: 12,
-    pattern: /içeri adım atan üç tanrı|yeraltı meydanını mutlak bir sessizliğe/iu,
+    minChapter: 13,
+    pattern: /içeri adım atan (?:üç|dört) tanrı|(?:yeraltı meydanını|alt galeriyi) mutlak bir sessizliğe/iu,
     imageUrl: '/src/assets/images/scene_gods_derinkuyu_v2_1796540805370.jpg',
     placement: 'before',
   },
   {
     id: 'scene-childhood-gods',
     title: 'Çocukluk Yılları · Derinkuyu',
-    minChapter: 13,
-    pattern: /Derinkuyu['’]nun ılık taş duvarları arasında|On sekiz yıl,\s+bir göz kırpması/iu,
+    minChapter: 15,
+    pattern: /Derinkuyu['’]nun ılık.*taş duvarları arasında|On sekiz yıl[.,]\s+bir göz kırpması/iu,
     imageUrl: '/src/assets/images/scene_childhood_gods_v2_1796540809812.jpg',
     placement: 'before',
   },
   {
     id: 'scene-gobeklitepe-council',
     title: 'Göbeklitepe Konseyi',
-    minChapter: 15,
+    minChapter: 17,
     pattern: /Taş masanın üzerine açılan holografik harita/iu,
     imageUrl: '/src/assets/images/scene_council_fixed_1796540806672.jpg',
     placement: 'before',
@@ -356,15 +356,15 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-sirius-roar',
     title: 'Sirius’un Kükremesi',
-    minChapter: 18,
-    pattern: /Sirius gölgelerden fırladı|ses dalgası cyborgları saniyeler içinde/iu,
+    minChapter: 20,
+    pattern: /Sirius gölgelerden fırladı|ses dalgası (?:cyborgları|siborgları) saniyeler içinde/iu,
     imageUrl: '/src/assets/images/scene_sirius_roar_1796540167553.jpg',
     placement: 'before',
   },
   {
     id: 'scene-tan-gobeklitepe-armor',
     title: 'Tan · Göbeklitepe Zırhı',
-    minChapter: 18,
+    minChapter: 20,
     pattern: /bembeyaz bir enerji zırhı kuşattı/iu,
     imageUrl: '/src/assets/images/scene_tan_gobeklitepe_armor_1796539724589.jpg',
     placement: 'after',
@@ -372,7 +372,7 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-beste-gobeklitepe-armor',
     title: 'Beste · Göbeklitepe Zırhı',
-    minChapter: 18,
+    minChapter: 20,
     pattern: /açık mavi kristal bir zırh ördü/iu,
     imageUrl: '/src/assets/images/scene_beste_armor_v2_1796540811494.jpg',
     placement: 'after',
@@ -380,7 +380,7 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-beste-dome',
     title: 'Beste’nin Kristal Kubbesi',
-    minChapter: 19,
+    minChapter: 21,
     pattern: /geniş,\s+açık mavi bir kristal kubbe örmüştü|Kubbenin tepesinde ince/iu,
     imageUrl: '/src/assets/images/scene_beste_dome_v2_1796540815236.jpg',
     placement: 'before',
@@ -388,22 +388,22 @@ const NARRATIVE_SCENE_RULES: NarrativeSceneRule[] = [
   {
     id: 'scene-beste-encircle-ship',
     title: 'Beste’nin Mavi Çemberi',
-    minChapter: 19,
-    pattern: /Saydam mavi bir mengene,\s+dev geminin etrafını sardı/iu,
+    minChapter: 21,
+    pattern: /Saydam mavi bir mengene,?\s+dev geminin (?:etrafını|çevresini) sardı/iu,
     imageUrl: '/src/assets/images/scene_beste_encircle_ship_1796540171169.jpg',
     placement: 'before',
   },
   {
     id: 'scene-tan-shatter-ship',
     title: 'Tan’ın Gemiyi Parçalaması',
-    minChapter: 19,
-    pattern: /İki keskin darbeyle uzay-zamanı yırttı/iu,
+    minChapter: 21,
+    pattern: /iğne ucu kadar,\s+tek bir darbe indirdi|İki keskin darbeyle uzay-zamanı yırttı/iu,
     imageUrl: '/src/assets/images/scene_tan_shatter_ship_1796540171779.jpg',
     placement: 'after',
   },
 ];
 
-const ADAMU_ARMOR_DONNING_PATTERN = /İmhullu\s+Zırhı\s+idi|Mat,\s+simsiyah\s+zırhın\s+üzerinde/iu;
+const ADAMU_ARMOR_DONNING_PATTERN = /İmhullu\s+Zırhı(?:\s+idi|['’]ydı)|Mat,\s+simsiyah\s+zırhın\s+üzerinde/iu;
 
 function getCharacterSightingRule(character: CharacterProfile): CharacterSightingRule {
   const preset = CHARACTER_SIGHTING_RULES[character.id];

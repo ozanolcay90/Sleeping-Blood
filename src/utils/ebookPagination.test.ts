@@ -12,21 +12,21 @@ import {
 
 const MANUSCRIPT_PATH = path.resolve(
   process.cwd(),
-  'public/assets/aistudio/UYUYAN_KAN-YEN__b5f56062'
+  'public/assets/aistudio/Paste_December_16__2026_-_2_35PM_466f9482'
 );
 
-test('parseManuscriptChapters extracts all 20 chapters and 3 books of UYUYAN KAN-YENİ cleanly', () => {
+test('parseManuscriptChapters extracts all 23 chapters and 3 books of Uyuyan Kan cleanly', () => {
   const raw = fs.readFileSync(MANUSCRIPT_PATH, 'utf8');
   const chapters = parseManuscriptChapters(raw);
 
-  assert.equal(chapters.length, 20);
+  assert.equal(chapters.length, 23);
   assert.equal(chapters[0].chapterNumber, 1);
   assert.match(chapters[0].title, /Kanın Hafızası/);
   assert.match(chapters[0].act, /I\. Kitap/);
   assert.match(chapters[8].act, /II\. Kitap/);
-  assert.match(chapters[12].act, /III\. Kitap/);
-  assert.equal(chapters[19].chapterNumber, 20);
-  assert.match(chapters[19].title, /Merhametin Tahtı ve Eve Dönüş/);
+  assert.match(chapters[14].act, /III\. Kitap/);
+  assert.equal(chapters[22].chapterNumber, 23);
+  assert.match(chapters[22].title, /Toprağa Dönüş/);
   assert.ok(chapters.every((c) => c.paragraphs.length > 0));
   assert.ok(
     chapters.every((c) =>
@@ -48,7 +48,8 @@ test('characters appear at their first physical sighting by others, not earlier 
     assert.equal(page.pageNumber, idx + 1);
   });
 
-  assert.equal(ebook.characterDebuts.length, INITIAL_CHARACTERS.length);
+  // 12 characters physically appear in the 23-chapter revision (Anu & Antu never descend in Ch. 22)
+  assert.equal(ebook.characterDebuts.length, 12);
 
   for (const debut of ebook.characterDebuts) {
     assert.equal(
@@ -75,16 +76,16 @@ test('characters appear at their first physical sighting by others, not earlier 
   assert.equal(chapterOf('dumuzi'), 4, 'Dumuzi is first seen on the drop platform in Ch. 4');
   assert.equal(chapterOf('anzu-igigi'), 5, 'Anzu is first seen emerging from lava waterfall in Ch. 5');
   assert.equal(chapterOf('general-alper'), 6, 'General Alper exits the command tank in Ch. 6');
-  assert.equal(chapterOf('ningishzida'), 10, 'Ningishzida steps from behind basalt rock in Ch. 10');
-  assert.equal(chapterOf('marduk'), 11, 'Marduk is first physically seen descending at Derinkuyu in Ch. 11');
-  assert.equal(chapterOf('tan'), 13, 'Grown warrior Tan is physically seen in Ch. 13');
-  assert.equal(chapterOf('beste'), 13, 'Grown warrior Beste is physically seen in Ch. 13');
-  assert.equal(chapterOf('sirius'), 16, 'Sirius steps out of Gobeklitepe pillar in Ch. 16');
-  assert.equal(chapterOf('enlil-ninurta'), 19, 'Enlil & Ninurta are first physically seen when Dumuzi opens cockpit in Ch. 19');
-  assert.equal(chapterOf('an-anu'), 20, 'Anu & Antu physically descend from parted sky in Ch. 20');
+  assert.equal(chapterOf('ningishzida'), 11, 'Ningishzida steps from behind basalt rock in Ch. 11');
+  assert.equal(chapterOf('marduk'), 12, 'Marduk is first physically seen descending at Derinkuyu in Ch. 12');
+  assert.equal(chapterOf('tan'), 15, 'Grown warrior Tan is physically seen in Ch. 15');
+  assert.equal(chapterOf('beste'), 15, 'Grown warrior Beste is physically seen in Ch. 15');
+  assert.equal(chapterOf('sirius'), 18, 'Sirius steps out of Gobeklitepe pillar in Ch. 18');
+  assert.equal(chapterOf('enlil-ninurta'), 22, 'Enlil & Ninurta are first physically seen when Dumuzi opens cockpit in Ch. 22');
+  assert.equal(chapterOf('an-anu'), undefined, 'Anu & Antu do not descend in the 23-chapter revision');
 });
 
-test('armored Adamu appears strictly AFTER he puts on Imhullu armor and all 5 requested scenes are included', () => {
+test('armored Adamu appears strictly AFTER he puts on Imhullu armor and all 14 requested scenes are included', () => {
   const raw = fs.readFileSync(MANUSCRIPT_PATH, 'utf8');
   const ebook = buildIllustratedEbook({
     rawManuscript: raw,
@@ -94,7 +95,10 @@ test('armored Adamu appears strictly AFTER he puts on Imhullu armor and all 5 re
 
   // 1. Armored Adamu must appear AFTER the story page where he puts on Imhullu Zırhı
   const armorStoryPage = ebook.pages.find(
-    (p) => p.kind === 'story' && p.chapterNumber === 3 && /İmhullu\s+Zırhı\s+idi/i.test(p.paragraphs.join('\n'))
+    (p) =>
+      p.kind === 'story' &&
+      p.chapterNumber === 3 &&
+      /İmhullu\s+Zırhı(?:\s+idi|['’]ydı)/i.test(p.paragraphs.join('\n'))
   );
   const armoredAdamuEntry = ebook.styleShiftPlates.find((s) => s.formId === 'adamu-imhullu');
 
@@ -113,16 +117,16 @@ test('armored Adamu appears strictly AFTER he puts on Imhullu armor and all 5 re
     { id: 'scene-mariana-dive', chapter: 4 },
     { id: 'scene-enlil-fleet', chapter: 7 },
     { id: 'scene-derinkuyu', chapter: 10 },
-    { id: 'scene-kur-hounds', chapter: 10 },
-    { id: 'scene-gods-derinkuyu', chapter: 12 },
-    { id: 'scene-childhood-gods', chapter: 13 },
-    { id: 'scene-gobeklitepe-council', chapter: 15 },
-    { id: 'scene-sirius-roar', chapter: 18 },
-    { id: 'scene-tan-gobeklitepe-armor', chapter: 18 },
-    { id: 'scene-beste-gobeklitepe-armor', chapter: 18 },
-    { id: 'scene-beste-dome', chapter: 19 },
-    { id: 'scene-beste-encircle-ship', chapter: 19 },
-    { id: 'scene-tan-shatter-ship', chapter: 19 },
+    { id: 'scene-kur-hounds', chapter: 11 },
+    { id: 'scene-gods-derinkuyu', chapter: 13 },
+    { id: 'scene-childhood-gods', chapter: 15 },
+    { id: 'scene-gobeklitepe-council', chapter: 17 },
+    { id: 'scene-sirius-roar', chapter: 20 },
+    { id: 'scene-tan-gobeklitepe-armor', chapter: 20 },
+    { id: 'scene-beste-gobeklitepe-armor', chapter: 20 },
+    { id: 'scene-beste-dome', chapter: 21 },
+    { id: 'scene-beste-encircle-ship', chapter: 21 },
+    { id: 'scene-tan-shatter-ship', chapter: 21 },
   ];
 
   assert.equal(ebook.scenePlates.length, expectedScenes.length);
@@ -134,16 +138,16 @@ test('armored Adamu appears strictly AFTER he puts on Imhullu armor and all 5 re
     assert.equal(pageObj.kind, 'scene-plate');
   }
 
-  // 3. Tan and Beste's Göbeklitepe armors must be two separate full pages right after Ch. 18 awakening
-  const ch18ArmorStory = ebook.pages.find(
-    (p) => p.kind === 'story' && p.chapterNumber === 18 && /bembeyaz bir enerji zırhı/i.test(p.paragraphs.join('\n'))
+  // 3. Tan and Beste's Göbeklitepe armors must be two separate full pages right after Ch. 20 awakening
+  const ch20ArmorStory = ebook.pages.find(
+    (p) => p.kind === 'story' && p.chapterNumber === 20 && /bembeyaz bir enerji zırhı/i.test(p.paragraphs.join('\n'))
   );
   const tanArmorPlate = ebook.scenePlates.find((s) => s.id === 'scene-tan-gobeklitepe-armor');
   const besteArmorPlate = ebook.scenePlates.find((s) => s.id === 'scene-beste-gobeklitepe-armor');
-  assert.ok(ch18ArmorStory && tanArmorPlate && besteArmorPlate);
+  assert.ok(ch20ArmorStory && tanArmorPlate && besteArmorPlate);
   assert.notEqual(tanArmorPlate.platePageNumber, besteArmorPlate.platePageNumber);
-  assert.ok(tanArmorPlate.platePageNumber > ch18ArmorStory.pageNumber);
-  assert.ok(besteArmorPlate.platePageNumber > ch18ArmorStory.pageNumber);
+  assert.ok(tanArmorPlate.platePageNumber > ch20ArmorStory.pageNumber);
+  assert.ok(besteArmorPlate.platePageNumber > ch20ArmorStory.pageNumber);
 });
 
 test('buildPublishableBookHtml outputs image-only character and scene plates without captions or extra info', () => {
@@ -161,7 +165,7 @@ test('buildPublishableBookHtml outputs image-only character and scene plates wit
   assert.match(html, /data-plate-type="scene"/);
   assert.doesNotMatch(html, /KARAKTER GİRİŞİ/);
   assert.doesNotMatch(html, /<figcaption>/);
-  assert.match(html, /Bölüm 20:/);
+  assert.match(html, /Bölüm 23:/);
 });
 
 test('getOrderedVisualJumpItems sorts all character, armor, and scene visuals strictly by ascending book page', () => {
@@ -187,6 +191,6 @@ test('getOrderedVisualJumpItems sorts all character, armor, and scene visuals st
   }
 
   assert.equal(ordered[0].label, 'Ozan / Adamu');
-  assert.equal(ordered[ordered.length - 1].label, 'Anu & Antu');
+  assert.equal(ordered[ordered.length - 1].label, 'Enlil & Ninurta');
 });
 

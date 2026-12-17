@@ -131,18 +131,18 @@ export function EbookPageCanvas({
             {page.subtitle}
           </p>
 
-          <ul className="mt-4 space-y-1.5">
+          <ul className="mt-3 space-y-1">
             {page.entries.map((entry) => (
               <li key={entry.chapterNumber}>
                 <button
                   type="button"
                   onClick={() => onJumpToPage?.(entry.pageNumber)}
-                  className={`flex w-full items-baseline justify-between gap-2 border-b border-dashed py-1 text-left transition-opacity hover:opacity-75 ${borderTone}`}
+                  className={`flex w-full items-baseline justify-between gap-2 border-b border-dashed py-0.5 text-left transition-opacity hover:opacity-75 ${borderTone}`}
                 >
-                  <span className={`${fontClass} text-lg font-bold shrink-0 ${inkText}`}>
+                  <span className={`${fontClass} text-[17px] leading-snug font-bold shrink-0 ${inkText}`}>
                     Bölüm {entry.chapterNumber}
                   </span>
-                  <span className={`flex-1 truncate ${fontClass} text-lg ${subInkText}`}>
+                  <span className={`flex-1 truncate ${fontClass} text-[17px] leading-snug ${subInkText}`}>
                     {entry.shortTitle}
                   </span>
                   <span className={`font-display text-xs tabular-nums shrink-0 ${mutedText}`}>
@@ -262,9 +262,11 @@ export function EbookPageCanvas({
               <p
                 key={idx}
                 className={
-                  page.isChapterStart && idx === 0
-                    ? 'first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.82]'
-                    : 'indent-5'
+                  paragraph === 'SON'
+                    ? 'pt-3 text-center font-display text-sm font-semibold tracking-[0.28em] uppercase'
+                    : page.isChapterStart && idx === 0
+                      ? 'first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.82]'
+                      : 'indent-5'
                 }
               >
                 {paragraph}
